@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="SHOPLY — znajdź sklepy w swojej okolicy.">
+  <title>SHOPLY — sklepy w jednym miejscu</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SHOPLY — strona główna"><span class="brand-mark">S</span> SHOPLY</a>
+    <div class="topbar-right"><span class="live-dot"></span><span id="city-label">Wybierz miasto</span></div>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">LOKALNIE • PROSTO • WYGODNIE</p>
+        <h1>Znajdź sklep.<br><span>Odkryj swoją okolicę.</span></h1>
+        <p class="intro-copy">Wyszukuj sklepy, przeglądaj mapę i zapisuj ulubione miejsca.</p>
+      </div>
+      <form id="city-form" class="city-form">
+        <label for="city-input">Twoje miasto</label>
+        <div class="city-input-row">
+          <input id="city-input" type="text" placeholder="Np. Szczecin" value="Szczecin" required>
+          <button type="submit" class="button button-dark">Pokaż</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar" aria-label="Wyszukiwanie i filtry">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Szukaj sklepu lub adresu..." autocomplete="off">
+      </label>
+      <select id="category-filter" aria-label="Filtr kategorii">
+        <option value="all">Wszystkie kategorie</option>
+        <option value="spożywcze">Spożywcze</option>
+        <option value="odzież">Odzież</option>
+        <option value="drogerie">Drogerie</option>
+        <option value="elektronika">Elektronika</option>
+        <option value="dom">Dom i ogród</option>
+        <option value="inne">Inne</option>
+      </select>
+      <button id="favorites-toggle" class="button button-light" aria-pressed="false">♡ Ulubione</button>
+      <button id="refresh-button" class="button button-light">↻ Odśwież dane</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Statystyki sklepów">
+      <article class="stat-card"><span>Wyniki na mapie</span><strong id="stat-total">—</strong><small>Widoczne sklepy</small></article>
+      <article class="stat-card"><span>Spożywcze</span><strong id="stat-food">—</strong><small>Sklepy spożywcze</small></article>
+      <article class="stat-card"><span>Odzież</span><strong id="stat-clothes">—</strong><small>Sklepy odzieżowe</small></article>
+      <article class="stat-card"><span>Ulubione</span><strong id="stat-favorites">0</strong><small>Zapisane miejsca</small></article>
+    </section>
+
+    <section class="content-grid">
+      <aside class="results-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ODKRYWAJ OKOLICĘ</p><h2>Lista sklepów</h2></div>
+          <span id="results-count" class="count-pill">0</span>
+        </div>
+        <div id="status-message" class="status-message">Wpisz miasto, aby załadować sklepy.</div>
+        <div id="store-list" class="store-list"></div>
+        <p class="data-note">Dane mapowe: © OpenStreetMap contributors. Wyniki zależą od kompletności mapy.</p>
+      </aside>
+      <section class="map-panel" aria-label="Mapa sklepów">
+        <div id="map"></div>
+        <div class="map-legend"><span><i class="legend-dot food"></i>Spożywcze</span><span><i class="legend-dot clothes"></i>Odzież</span><span><i class="legend-dot other"></i>Pozostałe</span></div>
+      </section>
+    </section>
+    <footer>SHOPLY <span>Projekt edukacyjny • OpenStreetMap</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
